@@ -292,8 +292,8 @@ export function StepDemo(p: StepProps) {
             </label>
           ))}
         </div>
-        <Field name="demoNotes" htmlFor="demoNotes" label="What did you think of the new UI?">
-          <TextArea {...p} id="demoNotes" k="demoNotes" placeholder="e.g. Your first impressions, what stood out, how it compares to today" />
+        <Field name="demoNotes" htmlFor="demoNotes" label="What did you think of the new UI?" required error={e.demoNotes}>
+          <TextArea {...p} id="demoNotes" k="demoNotes" invalid={!!e.demoNotes} placeholder="e.g. Your first impressions, what stood out, how it compares to today" />
         </Field>
       </Panel>
     </>

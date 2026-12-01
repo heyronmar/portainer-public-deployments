@@ -223,7 +223,10 @@ function validWords(s: State, which: WordKey): Errors {
 }
 
 function validDemo(s: State): Errors {
-  return s.openedDemo ? {} : { openedDemo: "Open the demo first. It opens in a new tab so you won't lose your place." };
+  const e: Errors = {};
+  if (!s.openedDemo) e.openedDemo = "Open the demo first. It opens in a new tab so you won't lose your place.";
+  if (!s.a.demoNotes.trim()) e.demoNotes = "Tell us what you thought of the new UI.";
+  return e;
 }
 
 function validFinal(s: State): Errors {
