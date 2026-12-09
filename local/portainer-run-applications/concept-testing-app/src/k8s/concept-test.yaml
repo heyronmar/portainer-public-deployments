@@ -51,7 +51,7 @@ spec:
         - name: concept-test
           # Pinned to a build so every update is a manifest change that rolls out a new pod.
           # Tags are sha-<commit in portainer-public-deployments>; see README "Updating".
-          image: ghcr.io/heyronmar/concept-testing-app:sha-83c1fa05bdc23a930e473899350c1564f91adb84
+          image: ghcr.io/heyronmar/concept-testing-app:sha-854cbfd98dc51d7ebf20da9d94945ef1999fc727
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
