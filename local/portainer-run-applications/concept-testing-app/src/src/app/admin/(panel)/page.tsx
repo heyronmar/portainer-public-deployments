@@ -1,14 +1,10 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import { connection } from "next/server";
-import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { listResponses, type ResponseRow } from "@/lib/db";
 import { progressLabel, sentiment, summary } from "@/lib/report";
 import { roleLabel } from "@/lib/survey";
-import { dash, fmtDate } from "./format";
-import { DeleteParticipant, ParticipantRow } from "./participant-row";
+import { ResponsesTable, type TableItem } from "./responses-table";
 import { SentimentCards } from "./sentiment";
 
 export default function AdminPage() {
@@ -38,46 +34,19 @@ async function Dashboard() {
         <Stat value={`${s.preferV3} / ${s.preferCurrent}`} label={`Prefer new UI / current (${s.noPreference} no preference)`} />
       </div>
       <SentimentCards current={sentiment(rows, "wordsBefore")} v3={sentiment(rows, "wordsAfter")} />
-      <Card className="gap-0 rounded-lg py-0">
-        <Table>
-          <TableHeader className="bg-muted">
-            <TableRow>
-              {["Participant", "Role", "Progress", "Sat.", "Ease", "Prefers", "Recommend", "Hoodie size", "Updated"].map((h) => (
-                <TableHead key={h} className="text-xs text-muted-foreground">{h}</TableHead>
-              ))}
-              <TableHead className="w-12"><span className="sr-only">Delete</span></TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {rows.length === 0 ? (
-              <TableRow><TableCell colSpan={10} className="py-8 text-center text-muted-foreground">No responses yet. Share the test link with participants to start collecting.</TableCell></TableRow>
-            ) : rows.map((r) => <Row key={r.id} r={r} />)}
-          </TableBody>
-        </Table>
-      </Card>
+      <ResponsesTable rows={rows.map(toItem)} />
     </>
   );
 }
 
-function Row({ r }: { r: ResponseRow }) {
-  const a = r.state.a, href = `/admin/${r.id}`, name = a.swag.name || a.swag.email || "Anonymous";
-  return (
-    <ParticipantRow href={href}>
-      <TableCell>
-        <Link href={href} className="font-medium underline-offset-4 hover:underline">{name}</Link>
-        <span className="ml-2 font-mono text-xs text-muted-foreground">{r.id.slice(0, 6)}</span>
-      </TableCell>
-      <TableCell>{dash(roleLabel(a))}</TableCell>
-      <TableCell>{r.submittedAt ? <Badge className="bg-pos-soft text-pos">Complete</Badge> : progressLabel(r)}</TableCell>
-      <TableCell className="tabular-nums">{dash(a.satisfaction)}</TableCell>
-      <TableCell className="tabular-nums">{dash(a.ease)}</TableCell>
-      <TableCell>{dash(a.preference)}</TableCell>
-      <TableCell className="tabular-nums">{dash(a.nps)}</TableCell>
-      <TableCell>{dash(a.swag.size)}</TableCell>
-      <TableCell className="text-muted-foreground">{fmtDate(r.updatedAt)}</TableCell>
-      <TableCell className="py-1 pr-2 text-right"><DeleteParticipant id={r.id} name={name} /></TableCell>
-    </ParticipantRow>
-  );
+/** Only the fields the table shows go to the browser. */
+function toItem(r: ResponseRow): TableItem {
+  const a = r.state.a;
+  return {
+    id: r.id, name: a.swag.name || a.swag.email || "Anonymous", role: roleLabel(a), complete: !!r.submittedAt,
+    progress: progressLabel(r), stepsDone: r.state.completed.length, satisfaction: a.satisfaction, ease: a.ease,
+    preference: a.preference, nps: a.nps, size: a.swag.size, updatedAt: r.updatedAt,
+  };
 }
 
 function Stat({ value, label }: { value: string | number; label: string }) {

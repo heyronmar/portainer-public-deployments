@@ -10,13 +10,13 @@ import { TableRow } from "@/components/ui/table";
 import { deleteParticipant } from "../actions";
 
 /** Whole row opens the participant; the name cell also holds a real link for keyboard users. */
-export function ParticipantRow({ href, children }: { href: string; children: ReactNode }) {
+export function ParticipantRow({ href, selected, children }: { href: string; selected?: boolean; children: ReactNode }) {
   const router = useRouter();
   return (
-    <TableRow className="cursor-pointer" onClick={(e) => {
+    <TableRow className="cursor-pointer" data-state={selected ? "selected" : undefined} onClick={(e) => {
       // React bubbles clicks from portals (the delete dialog) through here, so only count clicks inside the row itself.
       const t = e.target as HTMLElement;
-      if (e.currentTarget.contains(t) && !t.closest("a, button")) router.push(href);
+      if (e.currentTarget.contains(t) && !t.closest("a, button, [data-no-nav]")) router.push(href);
     }}>
       {children}
     </TableRow>
