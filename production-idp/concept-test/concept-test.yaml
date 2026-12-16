@@ -56,7 +56,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: concept-test
-          image: ghcr.io/heyronmar/concept-testing-app:sha-854cbfd98dc51d7ebf20da9d94945ef1999fc727
+          image: ghcr.io/heyronmar/concept-testing-app:sha-f2b1bf76ba245a4b2aa98054c6a7b8b9a4030d1b
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
