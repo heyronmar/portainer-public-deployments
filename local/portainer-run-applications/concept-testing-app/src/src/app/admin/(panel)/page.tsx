@@ -45,7 +45,7 @@ function toItem(r: ResponseRow): TableItem {
   return {
     id: r.id, name: a.swag.name || a.swag.email || "Anonymous", role: roleLabel(a), complete: !!r.submittedAt,
     progress: progressLabel(r), stepsDone: r.state.completed.length, satisfaction: a.satisfaction, ease: a.ease,
-    preference: a.preference, nps: a.nps, size: a.swag.size, updatedAt: r.updatedAt,
+    preference: a.preference, nps: a.nps, size: a.swag.size, updatedAt: r.updatedAt, processedAt: r.processedAt,
   };
 }
 

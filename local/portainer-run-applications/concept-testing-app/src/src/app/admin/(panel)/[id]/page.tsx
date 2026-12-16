@@ -32,6 +32,7 @@ async function Participant({ params }: { params: PageProps<"/admin/[id]">["param
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-[26px] font-semibold tracking-tight">{sw.name || sw.email || "Anonymous participant"}</h1>
           {r.submittedAt ? <Badge className="bg-pos-soft text-pos">Complete</Badge> : <Badge variant="outline">In progress · {progressLabel(r)}</Badge>}
+          {r.processedAt && <Badge className="bg-brand-soft text-brand">Processed · {fmtDate(r.processedAt)}</Badge>}
         </div>
         <p className="font-mono text-xs text-muted-foreground">
           {r.id} · started {fmtDate(r.createdAt)} · updated {fmtDate(r.updatedAt)} · submitted {fmtDate(r.submittedAt)} · on step {Math.min(r.step + 1, STEPS.length)} ({STEPS[Math.min(r.step, STEPS.length - 1)].title})

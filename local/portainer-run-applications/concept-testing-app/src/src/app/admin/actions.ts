@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import {
   ADMIN_COOKIE, ADMIN_MAX_AGE, adminEnabled, checkCredentials, createSessionToken, safeNext, verifyBasicAuth, verifySessionToken,
 } from "@/lib/admin-auth";
-import { deleteResponse } from "@/lib/db";
+import { deleteResponse, setProcessed } from "@/lib/db";
 
 /** Server actions can be posted to any URL, so the /admin proxy check isn't enough on its own. */
 async function isAdmin() {
@@ -15,6 +15,15 @@ async function isAdmin() {
 export async function deleteParticipant(id: string): Promise<{ error?: string }> {
   if (!(await isAdmin())) return { error: "Your session has expired. Sign in again to delete records." }; // same text as EXPIRED in participant-row
   if (!deleteResponse(id)) return { error: "That record was already deleted." };
+  revalidatePath("/admin");
+  return {};
+}
+
+/** Tag or untag the hoodie reward as processed for the selected participants. */
+export async function setProcessedTag(ids: string[], on: boolean): Promise<{ error?: string }> {
+  if (!(await isAdmin())) return { error: "Your session has expired. Sign in again to update records." };
+  if (!Array.isArray(ids) || !ids.length || ids.length > 5000) return { error: "Select at least one participant." };
+  setProcessed(ids.map(String), on === true);
   revalidatePath("/admin");
   return {};
 }

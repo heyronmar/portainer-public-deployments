@@ -105,6 +105,7 @@ const COLUMNS: [string, (r: ResponseRow) => unknown][] = [
   ["swag_postcode", (r) => r.state.a.swag.postcode],
   ["swag_country", (r) => r.state.a.swag.country],
   ["swag_size", (r) => r.state.a.swag.size],
+  ["processed_at", (r) => r.processedAt],
   ["swag_consent", (r) => r.state.a.swag.consent],
 ];
 
